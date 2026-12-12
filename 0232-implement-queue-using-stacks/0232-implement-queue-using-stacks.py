@@ -8,15 +8,16 @@ class MyQueue:
         self.stack1.append(x)
 
     def pop(self) -> int:
-        self.peek()
-        return self.stack2.pop()
+        # O(n)
+        self.peek()   # O(n)
+        return self.stack2.pop()  # O(1)
 
     def peek(self) -> int:
-        if not self.stack2:
-            while self.stack1:
-                self.stack2.append(self.stack1.pop())
+        if not self.stack2:   # O(1)
+            while self.stack1:   # O(n)
+                self.stack2.append(self.stack1.pop())   # O(1)
         
-        return self.stack2[-1]
+        return self.stack2[-1]   # O(1)
 
     def empty(self) -> bool:
         return not self.stack1 and not self.stack2
