@@ -17,7 +17,7 @@ class MyQueue:
             while self.stack1:   # O(n)
                 self.stack2.append(self.stack1.pop())   # O(1)
         
-        return self.stack2[-1]   # O(1)
+        return self.stack2[-1]   #O 
 
     def empty(self) -> bool:
         return not self.stack1 and not self.stack2
